@@ -50,7 +50,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .cta p b{color:var(--ink)}
 </style>
 <section id="v-home">
-  <div class="demo">Versión de prueba · las vacantes y sueldos son de ejemplo</div>
+  <div class="demo">Versión de prueba · todavía no recibimos citas por aquí</div>
   <div class="hero">
     <div class="logo"><b>GRUPO IESS</b><small>...para tu seguridad</small></div>
     <p class="kicker">ESTAMOS CONTRATANDO</p>
@@ -155,15 +155,17 @@ const $=s=>document.querySelector(s);
 const log=$('#log'),dock=$('#dock');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={};
-/* ===== VACANTES (EJEMPLO) — se reemplazan por las de la tabla ===== */
-const VACANTES=[
- {puesto:'Guardia de seguridad',turno:'12x12 de día',zona:'Naucalpan',sueldo:9800,pago:'quincenal',tipo:'Residencial',plazas:6,req:''},
- {puesto:'Guardia de seguridad',turno:'24x24',zona:'Cuautitlán Izcalli',sueldo:10500,pago:'quincenal',tipo:'Industrial',plazas:4,req:''},
- {puesto:'Guardia de seguridad',turno:'12x12 de noche',zona:'Tlalnepantla',sueldo:10200,pago:'quincenal',tipo:'Corporativo',plazas:3,req:''},
- {puesto:'Jefe de turno',turno:'12x12 de día',zona:'Naucalpan',sueldo:13000,pago:'quincenal',tipo:'Corporativo',plazas:1,req:'Experiencia mínima de 6 meses como jefe de turno y manejo básico de Word y Excel'},
- {puesto:'Monitorista',turno:'12x12 de día',zona:'Ciudad de México',sueldo:11000,pago:'quincenal',tipo:'Corporativo',plazas:2,req:'Experiencia como monitorista con sistema CCTV y manejo básico de Word y Excel'}
-].filter(v=>v.plazas>0);
-const ZONAS=[...new Set(VACANTES.map(v=>v.zona))];
+/* ===== VACANTES REALES (tabla de redes, 8-dic-2026) ===== */
+const VACANTES=[{"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "Cuautitlán Izcalli", "region": "norte", "tipo": "Industrial", "plazas": 6, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "Lindavista", "region": "cdmxnorte", "tipo": "Residencial", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "12x12 de día", "zona": "Azcapotzalco", "region": "cdmxnorte", "tipo": "Corporativo", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Azcapotzalco", "region": "cdmxnorte", "tipo": "Industrial", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "Copilco (Coyoacán)", "region": "cdmxsur", "tipo": "Comercial / plaza", "plazas": 3, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Miguel Hidalgo", "region": "cdmxcentro", "tipo": "Residencial", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "Miguel Hidalgo", "region": "cdmxcentro", "tipo": "Residencial", "plazas": 3, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "Miguel Hidalgo", "region": "cdmxcentro", "tipo": "Corporativo", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "turno": "24x24", "zona": "Tlalpan", "region": "cdmxsur", "tipo": "Residencial", "plazas": 5, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Interlomas", "region": "poniente", "tipo": "Residencial", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Cuajimalpa", "region": "poniente", "tipo": "Residencial", "plazas": 7, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "turno": "24x24", "zona": "Naucalpan", "region": "poniente", "tipo": "Residencial", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "turno": "24x24", "zona": "Interlomas", "region": "poniente", "tipo": "Residencial", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Huixquilucan", "region": "poniente", "tipo": "Residencial", "plazas": 3, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad Técnico", "sueldo": 12000, "turno": "12x12 de día", "zona": "Santa Fe", "region": "poniente", "tipo": "Corporativo", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "Santa Fe", "region": "poniente", "tipo": "Corporativo", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Naucalpan", "region": "poniente", "tipo": "Residencial", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10000, "turno": "24x24", "zona": "La Marquesa", "region": "poniente", "tipo": "Casetas", "plazas": 4, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Texcoco", "region": "oriente", "tipo": "Casetas", "plazas": 1, "bono": 400, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Ecatepec", "region": "oriente", "tipo": "Casetas", "plazas": 2, "bono": 400, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Neza (Bordo de Xochiaca)", "region": "oriente", "tipo": "Casetas", "plazas": 2, "bono": 400, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "turno": "12x12 de día", "zona": "Tultitlán", "region": "norte", "tipo": "Casetas", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "turno": "12x12 de día", "zona": "Tultepec", "region": "norte", "tipo": "Casetas", "plazas": 2, "bono": 0, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "12x12 de día", "zona": "Tultepec", "region": "norte", "tipo": "Casetas", "plazas": 1, "bono": 400, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Cuautitlán", "region": "norte", "tipo": "Casetas", "plazas": 2, "bono": 400, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "24x24", "zona": "Tultitlán", "region": "norte", "tipo": "Casetas", "plazas": 3, "bono": 400, "licencia": false}, {"puesto": "Jefe de Servicio", "sueldo": 15000, "turno": "12x12 de día", "zona": "Lindavista", "region": "cdmxnorte", "tipo": "Residencial", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Jefe de Turno", "sueldo": 12000, "turno": "24x24", "zona": "Lindavista", "region": "cdmxnorte", "tipo": "Residencial", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Patrullero", "sueldo": 10000, "turno": "12x12 de día", "zona": "Distintas zonas", "region": "todas", "tipo": "Casetas", "plazas": 2, "bono": 0, "licencia": true}, {"puesto": "Guardia de Seguridad", "sueldo": 9600, "turno": "12x12 de noche", "zona": "Gustavo A. Madero", "region": "cdmxnorte", "tipo": "Casetas", "plazas": 1, "bono": 0, "licencia": false}, {"puesto": "Supervisor", "sueldo": 12000, "turno": "24x24", "zona": "Distintas zonas", "region": "todas", "tipo": "Casetas", "plazas": 1, "bono": 3000, "licencia": true}, {"puesto": "Supervisor", "sueldo": 12000, "turno": "24x24", "zona": "Distintas zonas", "region": "todas", "tipo": "Variado", "plazas": 2, "bono": 3000, "licencia": true}, {"puesto": "Monitorista", "sueldo": 12000, "turno": "24x24", "zona": "Santa Fe", "region": "poniente", "tipo": "Corporativo", "plazas": 1, "bono": 0, "licencia": false}].filter(v=>v.plazas>0);
+const REGIONES=[
+ {id:'cdmxnorte',txt:'CDMX Norte · Lindavista, GAM, Azcapotzalco'},
+ {id:'cdmxcentro',txt:'CDMX Centro · Miguel Hidalgo'},
+ {id:'cdmxsur',txt:'CDMX Sur · Tlalpan, Coyoacán'},
+ {id:'poniente',txt:'Poniente · Naucalpan, Santa Fe, Cuajimalpa, Interlomas, Huixquilucan'},
+ {id:'norte',txt:'Norte Edomex · Cuautitlán, Izcalli, Tultitlán, Tultepec'},
+ {id:'oriente',txt:'Oriente Edomex · Ecatepec, Neza, Texcoco'}];
+const VECINAS={cdmxnorte:['norte','cdmxcentro','oriente'],cdmxcentro:['cdmxnorte','poniente','cdmxsur'],cdmxsur:['cdmxcentro'],poniente:['cdmxcentro'],norte:['cdmxnorte'],oriente:['cdmxnorte']};
+const TIPO_TXT={'Casetas':'Casetas de autopista','Comercial / plaza':'Plaza comercial','Variado':'Varios servicios'};
 const money=n=>'$'+n.toLocaleString('es-MX');
 const DOCS=['INE vigente','CURP','Acta de nacimiento','Comprobante de domicilio','RFC (Constancia de Situación Fiscal)','Carta de no antecedentes penales'];
 const HOW={
@@ -199,31 +201,36 @@ async function run(){
  await bot(`Mucho gusto, ${first}. ¿Cuántos años tienes?`);
  S.age=+await ask('Tu edad','number',v=>!/^\d{2}$/.test(v)?'Escribe tu edad en números.':'');
  if(S.age<18){await bot(`Gracias, ${first}. Para esta vacante necesitas ser mayor de edad. ¡Te esperamos cuando cumplas 18!`);return;}
- await bot('¿Dónde vives?');
- S.zone=await choose([...ZONAS,'Otra zona']);
- let otherZone='';
- if(S.zone==='Otra zona'){await bot('¿En qué municipio o alcaldía vives?');otherZone=await ask('Tu municipio','text',v=>v.length<3?'Escribe tu municipio.':'');}
+ await bot('¿En qué zona vives?');
+ const rz=await choose([...REGIONES.map(r=>r.txt),'Otra zona']);
+ S.region=(REGIONES.find(r=>r.txt===rz)||{id:'otra'}).id;
  await bot('¿Qué turno puedes trabajar?');
  S.shift=await choose(['24x24','12x12 de día','12x12 de noche','Cualquiera']);
- const TIPOS=[...new Set(VACANTES.map(v=>v.tipo))];
- if(TIPOS.length>1){await bot('¿En qué tipo de lugar te gustaría trabajar?');S.type=await choose([...TIPOS,'Me da igual']);}else S.type='Me da igual';
+ await bot('¿En qué tipo de lugar te gustaría trabajar?');
+ const tipoOps=['Residencial','Corporativo','Industrial','Casetas','Comercial / plaza'];
+ const tp=await choose([...tipoOps.map(t=>TIPO_TXT[t]||t),'Me da igual']);
+ S.type=tipoOps.find(t=>(TIPO_TXT[t]||t)===tp)||'Me da igual';
  const fitShift=v=>S.shift==='Cualquiera'||v.turno===S.shift;
- const score=v=>(v.zona===S.zone?3:0)+(S.type!=='Me da igual'&&v.tipo===S.type?2:0);
- let list=VACANTES.filter(fitShift);
- if(!list.length){await bot(`Por ahora no tenemos vacante en ese turno, ${first}. Déjanos tu número y te avisamos en cuanto se abra una.`);await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');await bot(`¡Gracias, ${first}! Te contactamos pronto.`);return;}
- let near=!list.some(v=>v.zona===S.zone);
- list.sort((a,b)=>score(b)-score(a)||b.sueldo-a.sueldo);list=list.slice(0,3);
+ const zoneScore=v=>v.region===S.region?4:v.region==='todas'?2:(VECINAS[S.region]||[]).includes(v.region)?2:0;
+ const score=v=>zoneScore(v)+(S.type!=='Me da igual'&&v.tipo===S.type?2:0);
+ let pool=VACANTES.filter(fitShift).sort((a,b)=>score(b)-score(a)||b.sueldo-a.sueldo);
+ if(!pool.length){await bot(`Por ahora no tenemos vacante en ese turno, ${first}. Déjanos tu número y te avisamos en cuanto se abra una.`);await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');await bot(`¡Gracias, ${first}! Te contactamos pronto.`);return;}
+ const near=S.region!=='otra'&&zoneScore(pool[0])>=4;
+ let shown=0,first3=true;
  while(true){
-  await bot(near?`No tenemos ese turno en ${S.zone==='Otra zona'?'tu zona':S.zone}, pero estas vacantes te pueden quedar (las que mejor pagan primero):`:(list.length>1?'Estas son las vacantes que más te convienen, ordenadas por cercanía y sueldo:':'Tenemos esta vacante para ti:'));
-  S.vac=await new Promise(r=>{list.forEach((v,i)=>{const c=document.createElement('div');c.className='vac';c.innerHTML=`<small>EJEMPLO · ${v.plazas} ${v.plazas>1?'PLAZAS':'PLAZA'}</small><span class="t bebas">${esc(v.puesto)} · ${esc(v.turno)}</span><span><b>${money(v.sueldo)}</b> al mes neto, pago ${esc(v.pago)}</span><span class="small">${esc(v.zona)} · ${esc(v.tipo)}${v.req?' · Pide: '+esc(v.req):''}</span><button class="btn">Me interesa esta</button>`;c.querySelector('button').onclick=()=>{log.querySelectorAll('.vac .btn').forEach(b=>b.remove());me(`${v.puesto} · ${v.turno} · ${v.zona}`);r(v);};log.append(c);});down();});
-  if(!S.vac.req)break;
-  await bot(`Este puesto pide: ${S.vac.req}. ¿Cumples con esto?`);
-  if(await choose(['Sí, lo cumplo','No'])==='Sí, lo cumplo')break;
-  list=list.filter(v=>v!==S.vac&&!v.req);
-  if(!list.length)list=VACANTES.filter(v=>!v.req&&fitShift(v)).slice(0,3);
-  if(!list.length){await bot('Déjanos tu número y te avisamos cuando tengamos otra vacante para ti.');await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');await bot(`¡Gracias, ${first}!`);return;}
-  near=false;
+  const batch=pool.slice(shown,shown+3);
+  if(!batch.length){await bot('Esas son todas las opciones con ese turno. Si quieres, elige una de las de arriba.');shown=0;continue;}
+  await bot(first3?(near?'Estas son las vacantes que más te convienen, primero las cercanas a tu zona y las que mejor pagan:':'No tenemos vacante justo en tu zona, pero estas te pueden quedar bien:'):'Aquí tienes más opciones:');
+  first3=false;
+  const pick=await new Promise(r=>{batch.forEach(v=>{const c=document.createElement('div');c.className='vac';c.innerHTML=`<small>${v.plazas} ${v.plazas>1?'PLAZAS':'PLAZA'}</small><span class="t bebas">${esc(v.puesto)} · ${esc(v.turno)}</span><span><b>${money(v.sueldo)}</b> al mes neto${v.bono?` + bono de ${money(v.bono)}`:''}</span><span class="small">${esc(v.zona)} · ${esc(TIPO_TXT[v.tipo]||v.tipo)}${v.licencia?' · Pide licencia de conducir vigente':''}</span><button class="btn">Me interesa esta</button>`;c.querySelector('button').onclick=()=>{dock.innerHTML='';log.querySelectorAll('.vac .btn').forEach(b=>b.remove());me(`${v.puesto} · ${v.turno} · ${v.zona}`);r(v);};log.append(c);});
+   dock.innerHTML=shown+3<pool.length?'<button class="opt" id="more">Ver más opciones</button>':'';
+   const m=$('#more');if(m)m.onclick=()=>{dock.innerHTML='';log.querySelectorAll('.vac .btn').forEach(b=>b.remove());me('Ver más opciones');r(null);};down();});
+  if(!pick){shown+=3;continue;}
+  if(pick.licencia){await bot('Este puesto pide licencia de conducir vigente. ¿La tienes?');if(await choose(['Sí, la tengo','No'])!=='Sí, la tengo'){pool=pool.filter(v=>!v.licencia);shown=0;first3=true;continue;}}
+  S.vac=pick;break;
  }
+ await bot('Parte del proceso de contratación es un examen antidoping y una prueba de honestidad. ¿Estás de acuerdo?');
+ if(await choose(['Sí, de acuerdo','No'])!=='Sí, de acuerdo'){await bot(`Entendido, ${first}. Son requisitos para todas nuestras vacantes. ¡Gracias por tu interés!`);return;}
  await bot('¿Tienes estos papeles? ACEPTAMOS COPIAS, si solo tienes la copia también sirve:\n• INE vigente\n• CURP\n• Acta de nacimiento\n• Comprobante de domicilio\n• RFC (Constancia de Situación Fiscal)\n• Carta de no antecedentes penales');
  const has=await choose(['Sí, los tengo','Me faltan algunos']);
  if(has!=='Sí, los tengo'){
@@ -244,12 +251,12 @@ function done(){
  const x=S.when,end=new Date(x);end.setHours(x.getHours()+2);
  $('#d-hi').textContent=`${S.name.split(' ')[0]}, te esperamos. Guarda esta pantalla.`;
  $('#d-when').textContent=label(x);
- $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.turno} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto`;
+ $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.turno} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto${S.vac.bono?' + bono de '+money(S.vac.bono):''}`;
  $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent('Pregunta por Reclutamiento. Trae tus documentos (aceptamos copias).')+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
  $('#d-docs').innerHTML=DOCS_FULL.map(d=>`<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M5 12l5 5 9-10"/></svg><span>${esc(d)}</span></li>`).join('');
  show('done');}
 function show(v){['home','chat','done'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==v));window.scrollTo(0,0);}
-const pays=VACANTES.map(v=>v.sueldo);$('#h-pay').textContent=`Desde ${money(Math.min(...pays))} al mes`;$('#h-sub').textContent=`${VACANTES.reduce((a,v)=>a+v.plazas,0)} plazas abiertas · guardia, jefe de turno y monitorista`;
+const pays=VACANTES.map(v=>v.sueldo);$('#h-pay').textContent=`Desde ${money(Math.min(...pays))} al mes`;$('#h-sub').textContent=`${VACANTES.reduce((a,v)=>a+v.plazas,0)} plazas abiertas en CDMX y Estado de México`;
 $('#go').onclick=()=>{show('chat');run();};
 $('#back').onclick=()=>show('home');
 $('#again').onclick=()=>{show('chat');run();};
