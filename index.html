@@ -184,11 +184,10 @@ function choose(opts){return new Promise(r=>{dock.innerHTML=opts.map((o,i)=>`<bu
 function multi(opts){return new Promise(r=>{const on=new Set();const draw=()=>{dock.innerHTML=opts.map((o,i)=>`<button class="opt${on.has(i)?' on':''}" aria-pressed="${on.has(i)}" data-i="${i}">${on.has(i)?'✓ ':''}${esc(o)}</button>`).join('')+`<button class="btn" id="ready" style="margin-top:4px">Listo</button>`;dock.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);draw();});$('#ready').onclick=()=>{if(!on.size)return;const sel=[...on].sort().map(i=>opts[i]);dock.innerHTML='';me(sel.join(', '));r(sel);};};draw();});}
 function ask(ph,type,check){return new Promise(r=>{dock.innerHTML=`<form class="field" id="f"><label for="in" class="hide">${esc(ph)}</label><input id="in" type="${type}" inputmode="${type==='tel'?'tel':type==='number'?'numeric':'text'}" placeholder="${esc(ph)}" autocomplete="off"><button class="btn">Enviar</button></form><p class="err hide" id="e"></p>`;const i=$('#in');i.focus({preventScroll:true});i.oninput=()=>$('#e').classList.add('hide');$('#f').onsubmit=ev=>{ev.preventDefault();const v=i.value.trim();const bad=check(v);if(bad){const e=$('#e');e.textContent=bad;e.classList.remove('hide');return;}dock.innerHTML='';me(v);r(v);};});}
 const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MON=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-function slots(){const now=new Date(),out=[];const add=(d,h)=>{const x=new Date(d);x.setHours(h,0,0,0);out.push(x);};
- if(now.getDay()!==0&&now.getHours()<14)add(now,16);
- let d=new Date(now),n=0;while(n<2){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;if(n===0){add(d,9);add(d,11);}else add(d,9);n++;}
+function slots(){const now=new Date(),out=[];let d=new Date(now),n=0;
+ while(n<2){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;for(const m of [0,30]){const x=new Date(d);x.setHours(9,m,0,0);out.push(x);}n++;}
  return out;}
-function label(x){const t=new Date();const same=(a,b)=>a.toDateString()===b.toDateString();const tm=new Date(t);tm.setDate(t.getDate()+1);const h=x.getHours();const hh=(h>12?h-12:h)+':00 '+(h<12?'am':'pm');const day=same(x,t)?'Hoy':same(x,tm)?'Mañana':DAYS[x.getDay()][0].toUpperCase()+DAYS[x.getDay()].slice(1);return `${day} ${x.getDate()} de ${MON[x.getMonth()]}, ${hh}`;}
+function label(x){const t=new Date();const same=(a,b)=>a.toDateString()===b.toDateString();const tm=new Date(t);tm.setDate(t.getDate()+1);const h=x.getHours();const hh=(h>12?h-12:h)+':'+String(x.getMinutes()).padStart(2,'0')+' '+(h<12?'am':'pm');const day=same(x,t)?'Hoy':same(x,tm)?'Mañana':DAYS[x.getDay()][0].toUpperCase()+DAYS[x.getDay()].slice(1);return `${day} ${x.getDate()} de ${MON[x.getMonth()]}, ${hh}`;}
 const p2=n=>String(n).padStart(2,'0');
 const stamp=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
 async function run(){
@@ -222,7 +221,7 @@ async function run(){
   if(!batch.length){await bot('Esas son todas las opciones con ese turno. Si quieres, elige una de las de arriba.');shown=0;continue;}
   await bot(first3?(near?'Estas son las vacantes que más te convienen, primero las cercanas a tu zona y las que mejor pagan:':'No tenemos vacante justo en tu zona, pero estas te pueden quedar bien:'):'Aquí tienes más opciones:');
   first3=false;
-  const pick=await new Promise(r=>{batch.forEach(v=>{const c=document.createElement('div');c.className='vac';c.innerHTML=`<small>${v.plazas} ${v.plazas>1?'PLAZAS':'PLAZA'}</small><span class="t bebas">${esc(v.puesto)} · ${esc(v.turno)}</span><span><b>${money(v.sueldo)}</b> al mes neto${v.bono?` + bono de ${money(v.bono)}`:''}</span><span class="small">${esc(v.zona)} · ${esc(TIPO_TXT[v.tipo]||v.tipo)}${v.licencia?' · Pide licencia de conducir vigente':''}</span><button class="btn">Me interesa esta</button>`;c.querySelector('button').onclick=()=>{dock.innerHTML='';log.querySelectorAll('.vac .btn').forEach(b=>b.remove());me(`${v.puesto} · ${v.turno} · ${v.zona}`);r(v);};log.append(c);});
+  const pick=await new Promise(r=>{batch.forEach(v=>{const c=document.createElement('div');c.className='vac';c.innerHTML=`<small>${v.plazas} ${v.plazas>1?'PLAZAS':'PLAZA'}</small><span class="t bebas">${esc(v.puesto)} · ${esc(v.turno)}</span><span><b>${money(v.sueldo)}</b> al mes neto</span><span class="small">${esc(v.zona)} · ${esc(TIPO_TXT[v.tipo]||v.tipo)}${v.licencia?' · Pide licencia de conducir vigente':''}</span><button class="btn">Me interesa esta</button>`;c.querySelector('button').onclick=()=>{dock.innerHTML='';log.querySelectorAll('.vac .btn').forEach(b=>b.remove());me(`${v.puesto} · ${v.turno} · ${v.zona}`);r(v);};log.append(c);});
    dock.innerHTML=shown+3<pool.length?'<button class="opt" id="more">Ver más opciones</button>':'';
    const m=$('#more');if(m)m.onclick=()=>{dock.innerHTML='';log.querySelectorAll('.vac .btn').forEach(b=>b.remove());me('Ver más opciones');r(null);};down();});
   if(!pick){shown+=3;continue;}
@@ -251,7 +250,7 @@ function done(){
  const x=S.when,end=new Date(x);end.setHours(x.getHours()+2);
  $('#d-hi').textContent=`${S.name.split(' ')[0]}, te esperamos. Guarda esta pantalla.`;
  $('#d-when').textContent=label(x);
- $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.turno} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto${S.vac.bono?' + bono de '+money(S.vac.bono):''}`;
+ $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.turno} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto`;
  $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent('Pregunta por Reclutamiento. Trae tus documentos (aceptamos copias).')+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
  $('#d-docs').innerHTML=DOCS_FULL.map(d=>`<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M5 12l5 5 9-10"/></svg><span>${esc(d)}</span></li>`).join('');
  show('done');}
