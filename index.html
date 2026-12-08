@@ -50,7 +50,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .cta p b{color:var(--ink)}
 </style>
 <section id="v-home">
-  <div class="demo">Versión de prueba · todavía no recibimos citas por aquí</div>
+  <div class="demo">Versión de prueba</div>
   <div class="hero">
     <div class="logo"><b>GRUPO IESS</b><small>...para tu seguridad</small></div>
     <p class="kicker">ESTAMOS CONTRATANDO</p>
@@ -167,6 +167,10 @@ const REGIONES=[
 const VECINAS={cdmxnorte:['norte','cdmxcentro','oriente'],cdmxcentro:['cdmxnorte','poniente','cdmxsur'],cdmxsur:['cdmxcentro'],poniente:['cdmxcentro'],norte:['cdmxnorte'],oriente:['cdmxnorte']};
 const TIPO_TXT={'Casetas':'Casetas de autopista','Comercial / plaza':'Plaza comercial','Variado':'Varios servicios'};
 const money=n=>'$'+n.toLocaleString('es-MX');
+const HOJA='https://script.google.com/macros/s/AKfycbyv5yWi3rBwsDboXc9cvaootzYoVYNcUFBB7QpyfQird_pejhX27fqVMVpsJ7l2SHGY/exec';
+function guardar(resultado,extra={}){const R=REGIONES.find(r=>r.id===S.region);const v=S.vac||{};
+ const d={resultado,nombre:S.name||'',edad:S.age||'',telefono:(S.tel||'').replace(/\D/g,''),zona:R?R.txt.split(' · ')[0]:(S.region==='otra'?'Otra zona':''),turno:S.shift||'',tipo:S.type?(TIPO_TXT[S.type]||S.type):'',vacante:v.puesto?`${v.puesto} · ${v.turno}`:'',zonaVacante:v.zona||'',sueldo:v.sueldo||'',cita:S.when?label(S.when):'',faltan:'',...extra};
+ try{fetch(HOJA,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});}catch(e){}}
 const DOCS=['INE vigente','CURP','Acta de nacimiento','Comprobante de domicilio','RFC (Constancia de Situación Fiscal)','Carta de no antecedentes penales'];
 const HOW={
  'INE vigente':'INE vigente: si no tienes o ya se venció, se tramita GRATIS en un módulo del INE.\nSaca tu cita en ine.mx o llamando al 800 433 2000. Lleva tu acta de nacimiento, tu comprobante de domicilio y, si tienes, otra identificación con foto.',
@@ -213,7 +217,7 @@ async function run(){
  const zoneScore=v=>v.region===S.region?4:v.region==='todas'?2:(VECINAS[S.region]||[]).includes(v.region)?2:0;
  const score=v=>zoneScore(v)+(S.type!=='Me da igual'&&v.tipo===S.type?2:0);
  let pool=VACANTES.filter(fitShift).sort((a,b)=>score(b)-score(a)||b.sueldo-a.sueldo);
- if(!pool.length){await bot(`Por ahora no tenemos vacante en ese turno, ${first}. Déjanos tu número y te avisamos en cuanto se abra una.`);await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');await bot(`¡Gracias, ${first}! Te contactamos pronto.`);return;}
+ if(!pool.length){await bot(`Por ahora no tenemos vacante en ese turno, ${first}. Déjanos tu número y te avisamos en cuanto se abra una.`);S.tel=await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');guardar('Sin vacante en su turno');await bot(`¡Gracias, ${first}! Te contactamos pronto.`);return;}
  const near=S.region!=='otra'&&zoneScore(pool[0])>=4;
  let shown=0,first3=true;
  while(true){
@@ -237,13 +241,15 @@ async function run(){
   const miss=await multi(DOCS);
   for(const d of miss)await bot(HOW[d]);
   await bot('Cuando tengas tus papeles te damos cita luego luego. ¿A qué número te escribimos para darte seguimiento?');
-  await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');
+  S.tel=await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');
+  guardar('Le faltan papeles',{faltan:miss.join(', ')});
   await bot(`¡Gracias, ${first}! Un reclutador te escribe por WhatsApp para ayudarte.`);return;}
  await bot('¡Muy bien! ¿A qué número te mandamos tu cita?');
  S.tel=await ask('10 dígitos','tel',v=>!/^\d{10}$/.test(v.replace(/\D/g,''))?'Escribe tu número a 10 dígitos.':'');
  await bot('¿Cuándo puedes venir a la oficina?');
  const sl=slots(),labs=sl.map(label);
  const pick=await choose(labs);S.when=sl[labs.indexOf(pick)];
+ guardar('Cita agendada');
  await bot(`¡Listo, ${first}! Te esperamos ${pick} para tu entrevista de ${S.vac.puesto}.`);
  await wait(700);done();}
 function done(){
