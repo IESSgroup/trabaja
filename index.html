@@ -130,7 +130,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
       <span class="small">Día y hora</span>
       <span class="when bebas" id="d-when"></span>
       <span style="font-size:14.5px" id="d-vac"></span>
-      <span style="font-size:14.5px">Pregunta por: <b>Reclutamiento</b></span>
+      <span style="font-size:15px;background:var(--tint);border-radius:10px;padding:10px 12px">Al llegar, en recepción di: <b>"Me citó Nim"</b></span>
       <span class="small">El proceso dura aprox. 2 horas. Llega 10 minutos antes.</span>
     </div>
     <a class="btn" id="d-cal" href="#">Agregar a mi calendario</a>
@@ -251,13 +251,14 @@ async function run(){
  const pick=await choose(labs);S.when=sl[labs.indexOf(pick)];
  guardar('Cita agendada');
  await bot(`¡Listo, ${first}! Te esperamos ${pick} para tu entrevista de ${S.vac.puesto}.`);
+ await bot('Importante: al llegar, en recepción di que te citó Nim.');
  await wait(700);done();}
 function done(){
  const x=S.when,end=new Date(x);end.setHours(x.getHours()+2);
  $('#d-hi').textContent=`${S.name.split(' ')[0]}, te esperamos. Guarda esta pantalla.`;
  $('#d-when').textContent=label(x);
  $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.turno} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto`;
- $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent('Pregunta por Reclutamiento. Trae tus documentos (aceptamos copias).')+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
+ $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent('Al llegar, en recepción di: Me citó Nim. Trae tus documentos (aceptamos copias).')+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
  $('#d-docs').innerHTML=DOCS_FULL.map(d=>`<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M5 12l5 5 9-10"/></svg><span>${esc(d)}</span></li>`).join('');
  show('done');}
 function show(v){['home','chat','done'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==v));window.scrollTo(0,0);}
