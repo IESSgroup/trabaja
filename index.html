@@ -44,6 +44,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .perks h2{margin:0 0 2px;font-size:16px;font-weight:600}
 .perk{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px}
 .perk svg{flex:none}
+.perk.ref{background:var(--tint);border:2px solid var(--blue);font-weight:600;align-items:flex-start}
+.perk.ref small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:2px}
 .where{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .cta{padding:0 22px 26px;display:grid;gap:8px}
 .cta p{margin:0;text-align:center;font-size:13px;color:var(--mute)}
@@ -52,7 +54,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 <section id="v-home">
     <div class="hero">
     <div class="logo"><b>GRUPO IESS</b><small>...para tu seguridad</small></div>
-    <p class="kicker">ESTAMOS CONTRATANDO</p>
+    <p class="kicker" id="h-kick">ESTAMOS CONTRATANDO</p>
     <h1 class="bebas">Trabaja en seguridad privada</h1>
     <div class="pay">
       <span class="lbl">Sueldo mensual neto</span>
@@ -61,6 +63,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
     </div>
   </div>
   <div class="perks">
+    <div class="perk ref hide" id="h-ref"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8v6M14 11h6"/></svg><span>¿Te recomendó alguien que ya trabaja en Grupo IESS?<small>Si te contratan y te quedas 15 días, quien te recomendó gana un bono de $200.</small></span></div>
     <h2>Lo que te ofrecemos</h2>
     <div class="perk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Prestaciones de ley y seguro social desde el primer día</div>
     <div class="perk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Contratación inmediata</div>
@@ -129,7 +132,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
       <span class="small">Día y hora</span>
       <span class="when bebas" id="d-when"></span>
       <span style="font-size:14.5px" id="d-vac"></span>
-      <span style="font-size:15px;background:var(--tint);border-radius:10px;padding:10px 12px">Al llegar, en recepción di: <b>"Me citó Nim"</b></span>
+      <span style="font-size:15px;background:var(--tint);border-radius:10px;padding:10px 12px">Al llegar, en recepción di: <b id="d-frase">"Me citó Nim"</b></span>
       <span class="small">El proceso dura aprox. 2 horas. Llega 10 minutos antes.</span>
     </div>
     <a class="btn" id="d-cal" href="#">Agregar a mi calendario</a>
@@ -153,6 +156,8 @@ const $=s=>document.querySelector(s);
 const log=$('#log'),dock=$('#dock');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={};
+const REF=/\/recomienda\/?$/.test(location.pathname)||new URLSearchParams(location.search).has('ref');
+const frase=()=>S.ref?`Me citó Nim, me recomendó ${S.ref}`:'Me citó Nim';
 /* ===== VACANTES REALES (tabla de redes, 8-dic-2026) ===== */
 const VACANTES=[{"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Cuautitlán Izcalli", "region": "norte", "tipo": "Industrial", "plazas": 6, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Lindavista", "region": "cdmxnorte", "tipo": "Residencial", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Azcapotzalco", "region": "cdmxnorte", "tipo": "Corporativo", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Azcapotzalco", "region": "cdmxnorte", "tipo": "Industrial", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Copilco (Coyoacán)", "region": "cdmxsur", "tipo": "Comercial / plaza", "plazas": 3, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Miguel Hidalgo", "region": "cdmxcentro", "tipo": "Residencial", "plazas": 4, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Miguel Hidalgo", "region": "cdmxcentro", "tipo": "Corporativo", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "zona": "Tlalpan", "region": "cdmxsur", "tipo": "Residencial", "plazas": 5, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Interlomas", "region": "poniente", "tipo": "Residencial", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Cuajimalpa", "region": "poniente", "tipo": "Residencial", "plazas": 7, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "zona": "Naucalpan", "region": "poniente", "tipo": "Residencial", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "zona": "Interlomas", "region": "poniente", "tipo": "Residencial", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Huixquilucan", "region": "poniente", "tipo": "Residencial", "plazas": 3, "licencia": false}, {"puesto": "Guardia de Seguridad Técnico", "sueldo": 12000, "zona": "Santa Fe", "region": "poniente", "tipo": "Corporativo", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Santa Fe", "region": "poniente", "tipo": "Corporativo", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Naucalpan", "region": "poniente", "tipo": "Residencial", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "La Marquesa", "region": "poniente", "tipo": "Casetas", "plazas": 4, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Texcoco", "region": "oriente", "tipo": "Casetas", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Ecatepec", "region": "oriente", "tipo": "Casetas", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Neza (Bordo de Xochiaca)", "region": "oriente", "tipo": "Casetas", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "zona": "Tultitlán", "region": "norte", "tipo": "Casetas", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 11000, "zona": "Tultepec", "region": "norte", "tipo": "Casetas", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Tultepec", "region": "norte", "tipo": "Casetas", "plazas": 1, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Cuautitlán", "region": "norte", "tipo": "Casetas", "plazas": 2, "licencia": false}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Tultitlán", "region": "norte", "tipo": "Casetas", "plazas": 3, "licencia": false}, {"puesto": "Jefe de Servicio", "sueldo": 15000, "zona": "Lindavista", "region": "cdmxnorte", "tipo": "Residencial", "plazas": 1, "licencia": false, "exp": "¿Tienes experiencia previa como jefe de servicio o jefe de turno?"}, {"puesto": "Jefe de Turno", "sueldo": 12000, "zona": "Lindavista", "region": "cdmxnorte", "tipo": "Residencial", "plazas": 1, "licencia": false, "exp": "¿Tienes experiencia previa como jefe de turno?"}, {"puesto": "Patrullero", "sueldo": 10588, "zona": "Distintas zonas", "region": "todas", "tipo": "Casetas", "plazas": 2, "licencia": true}, {"puesto": "Guardia de Seguridad", "sueldo": 10588, "zona": "Gustavo A. Madero", "region": "cdmxnorte", "tipo": "Casetas", "plazas": 1, "licencia": false}, {"puesto": "Supervisor", "sueldo": 12000, "zona": "Distintas zonas", "region": "todas", "tipo": "Casetas", "plazas": 1, "licencia": true, "exp": "¿Tienes experiencia previa como supervisor de seguridad?"}, {"puesto": "Supervisor", "sueldo": 12000, "zona": "Distintas zonas", "region": "todas", "tipo": "Variado", "plazas": 2, "licencia": true, "exp": "¿Tienes experiencia previa como supervisor de seguridad?"}, {"puesto": "Monitorista", "sueldo": 12000, "zona": "Santa Fe", "region": "poniente", "tipo": "Corporativo", "plazas": 1, "licencia": false, "exp": "¿Tienes experiencia previa como monitorista (cámaras / CCTV)?"}].filter(v=>v.plazas>0);
 const REGIONES=[
@@ -167,7 +172,7 @@ const TIPO_TXT={'Casetas':'Casetas de autopista','Comercial / plaza':'Plaza come
 const money=n=>'$'+n.toLocaleString('es-MX');
 const HOJA='https://script.google.com/macros/s/AKfycbyv5yWi3rBwsDboXc9cvaootzYoVYNcUFBB7QpyfQird_pejhX27fqVMVpsJ7l2SHGY/exec';
 function guardar(resultado,extra={}){const R=REGIONES.find(r=>r.id===S.region);const v=S.vac||{};
- const d={resultado,nombre:S.name||'',edad:S.age||'',telefono:(S.tel||'').replace(/\D/g,''),zona:R?R.txt.split(' · ')[0]:(S.region==='otra'?'Otra zona':''),tipo:S.type?(TIPO_TXT[S.type]||S.type):'',vacante:v.puesto||'',zonaVacante:v.zona||'',sueldo:v.sueldo||'',cita:S.when?labelFijo(S.when):'',citaISO:S.when?S.when.toISOString():'',faltan:'',...extra};
+ const d={resultado,nombre:S.name||'',edad:S.age||'',telefono:(S.tel||'').replace(/\D/g,''),zona:R?R.txt.split(' · ')[0]:(S.region==='otra'?'Otra zona':''),tipo:S.type?(TIPO_TXT[S.type]||S.type):'',vacante:v.puesto||'',zonaVacante:v.zona||'',sueldo:v.sueldo||'',cita:S.when?labelFijo(S.when):'',citaISO:S.when?S.when.toISOString():'',faltan:'',recomendo:S.ref||'',...extra};
  try{fetch(HOJA,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});}catch(e){}}
 const DOCS=['INE vigente','CURP','Acta de nacimiento','Comprobante de domicilio','RFC (Constancia de Situación Fiscal)','Carta de no antecedentes penales'];
 const HOW={
@@ -200,7 +205,12 @@ async function run(){
  await bot('¿Cómo te llamas?');
  S.name=await ask('Tu nombre','text',v=>v.length<2?'Escribe tu nombre, por favor.':'');
  const first=S.name.split(' ')[0];
- await bot(`Mucho gusto, ${first}. ¿Cuántos años tienes?`);
+ if(REF){
+  await bot(`Mucho gusto, ${first}. ¿Quién te recomendó? Escribe el nombre completo de la persona que trabaja en Grupo IESS.`);
+  S.ref=await ask('Nombre de quien te recomendó','text',v=>v.length<3?'Escribe el nombre de quien te recomendó.':'');
+  await bot(`¡Gracias! Si te contratan y te quedas 15 días, ${S.ref.split(' ')[0]} recibe un bono de $200 por recomendarte.`);
+ }
+ await bot(REF?'¿Cuántos años tienes?':`Mucho gusto, ${first}. ¿Cuántos años tienes?`);
  S.age=+await ask('Tu edad','number',v=>!/^\d{2}$/.test(v)?'Escribe tu edad en números.':'');
  if(S.age<18){await bot(`Gracias, ${first}. Para esta vacante necesitas ser mayor de edad. ¡Te esperamos cuando cumplas 18!`);return;}
  await bot('¿En qué zona vives?');
@@ -247,21 +257,23 @@ async function run(){
  const pick=await choose(labs);S.when=sl[labs.indexOf(pick)];
  guardar('Cita agendada');
  await bot(`¡Listo, ${first}! Te esperamos ${pick} para tu entrevista de ${S.vac.puesto}.`);
- await bot('Importante: al llegar, en recepción di que te citó Nim.');
+ await bot(`Importante: al llegar, en recepción di: "${frase()}".`);
  await wait(700);done();}
 function done(){
  const x=S.when,end=new Date(x);end.setHours(x.getHours()+2);
  $('#d-hi').textContent=`${S.name.split(' ')[0]}, te esperamos. Guarda esta pantalla.`;
  $('#d-when').textContent=label(x);
  $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto`;
- $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent('Al llegar, en recepción di: Me citó Nim. Trae tus documentos (aceptamos copias).')+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
+ $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent(`Al llegar, en recepción di: ${frase()}. Trae tus documentos (aceptamos copias).`)+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
  $('#d-docs').innerHTML=DOCS_FULL.map(d=>`<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M5 12l5 5 9-10"/></svg><span>${esc(d)}</span></li>`).join('');
+ $('#d-frase').textContent=`"${frase()}"`;
  show('done');}
 function show(v){['home','chat','done'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==v));window.scrollTo(0,0);}
 const pays=VACANTES.map(v=>v.sueldo);$('#h-pay').textContent=`Desde ${money(Math.min(...pays))} al mes`;$('#h-sub').textContent=`${VACANTES.reduce((a,v)=>a+v.plazas,0)} plazas abiertas en CDMX y Estado de México`;
+if(REF){document.title='Te recomendaron · Grupo IESS';$('#h-kick').textContent='UN COMPAÑERO TE RECOMENDÓ';$('#h-ref').classList.remove('hide');}
 $('#go').onclick=()=>{show('chat');run();};
 $('#back').onclick=()=>show('home');
-$('#again').onclick=()=>{show('chat');run();};
+$('#again').onclick=()=>{S.ref='';show('chat');run();};
 }
 </script>
 </body>
