@@ -167,7 +167,7 @@ const TIPO_TXT={'Casetas':'Casetas de autopista','Comercial / plaza':'Plaza come
 const money=n=>'$'+n.toLocaleString('es-MX');
 const HOJA='https://script.google.com/macros/s/AKfycbyv5yWi3rBwsDboXc9cvaootzYoVYNcUFBB7QpyfQird_pejhX27fqVMVpsJ7l2SHGY/exec';
 function guardar(resultado,extra={}){const R=REGIONES.find(r=>r.id===S.region);const v=S.vac||{};
- const d={resultado,nombre:S.name||'',edad:S.age||'',telefono:(S.tel||'').replace(/\D/g,''),zona:R?R.txt.split(' · ')[0]:(S.region==='otra'?'Otra zona':''),turno:'',tipo:S.type?(TIPO_TXT[S.type]||S.type):'',vacante:v.puesto||'',zonaVacante:v.zona||'',sueldo:v.sueldo||'',cita:S.when?label(S.when):'',faltan:'',...extra};
+ const d={resultado,nombre:S.name||'',edad:S.age||'',telefono:(S.tel||'').replace(/\D/g,''),zona:R?R.txt.split(' · ')[0]:(S.region==='otra'?'Otra zona':''),tipo:S.type?(TIPO_TXT[S.type]||S.type):'',vacante:v.puesto||'',zonaVacante:v.zona||'',sueldo:v.sueldo||'',cita:S.when?labelFijo(S.when):'',citaISO:S.when?S.when.toISOString():'',faltan:'',...extra};
  try{fetch(HOJA,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});}catch(e){}}
 const DOCS=['INE vigente','CURP','Acta de nacimiento','Comprobante de domicilio','RFC (Constancia de Situación Fiscal)','Carta de no antecedentes penales'];
 const HOW={
@@ -189,6 +189,7 @@ const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'
 function slots(){const now=new Date(),out=[];let d=new Date(now),n=0;
  while(n<2){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;for(const m of [0,30]){const x=new Date(d);x.setHours(9,m,0,0);out.push(x);}n++;}
  return out;}
+function labelFijo(x){const h=x.getHours();const hh=(h>12?h-12:h)+':'+String(x.getMinutes()).padStart(2,'0')+' '+(h<12?'am':'pm');return `${DAYS[x.getDay()]} ${x.getDate()} de ${MON[x.getMonth()]}, ${hh}`;}
 function label(x){const t=new Date();const same=(a,b)=>a.toDateString()===b.toDateString();const tm=new Date(t);tm.setDate(t.getDate()+1);const h=x.getHours();const hh=(h>12?h-12:h)+':'+String(x.getMinutes()).padStart(2,'0')+' '+(h<12?'am':'pm');const day=same(x,t)?'Hoy':same(x,tm)?'Mañana':DAYS[x.getDay()][0].toUpperCase()+DAYS[x.getDay()].slice(1);return `${day} ${x.getDate()} de ${MON[x.getMonth()]}, ${hh}`;}
 const p2=n=>String(n).padStart(2,'0');
 const stamp=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
