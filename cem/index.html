@@ -37,6 +37,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .logo small{font-size:12px;color:#BFD6E6;margin-top:2px}
 .kicker{margin:0;font-size:13px;font-weight:700;color:var(--sky);letter-spacing:.06em}
 .hero h1{margin:0;font-size:50px;line-height:.95}
+.hero.is-cem h1{font-size:64px;line-height:.9}
+.hero.is-cem h1 em{font-style:normal;color:var(--sky)}
+.week{display:grid;gap:8px}
+.week .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.week .d{border-radius:9px;height:44px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:21px;line-height:1;white-space:nowrap;overflow:hidden}
+.week .w{background:#fff;color:var(--navy)}
+.week .r{background:var(--sky);color:var(--navy);font-size:15px;letter-spacing:.02em}
+.week .g{grid-row:2;font-size:12px;font-weight:700;letter-spacing:.04em;text-align:center;padding-top:1px;border-top:2px solid currentColor}
+.week .g.gw{grid-column:1/5;color:#fff}
+.week .g.gr{grid-column:5/8;color:var(--sky)}
+.week p{margin:0;font-size:15px;font-weight:600;color:#fff}
+.week p span{color:var(--sky)}
 .pay{background:#fff;color:var(--navy);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
 .pay .lbl{font-size:13px;color:#4A5868}
 .pay .amt{font-size:40px;line-height:1}
@@ -59,6 +71,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
     <div class="logo"><b>GRUPO IESS</b><small>...para tu seguridad</small></div>
     <p class="kicker" id="h-kick">ESTAMOS CONTRATANDO</p>
     <h1 class="bebas" id="h-title">Trabaja en seguridad privada</h1>
+    <div class="week hide" id="h-week" aria-label="Cada semana: 4 turnos de 12 horas y 3 días de descanso">
+      <div class="days" aria-hidden="true"><div class="d w">12 h</div><div class="d w">12 h</div><div class="d w">12 h</div><div class="d w">12 h</div><div class="d r">LIBRE</div><div class="d r">LIBRE</div><div class="d r">LIBRE</div><div class="g gw">4 DÍAS DE TRABAJO</div><div class="g gr">3 DÍAS DE DESCANSO</div></div>
+      <p>Turnos de 12 horas · <span>46 horas a la semana</span></p>
+    </div>
     <div class="pay">
       <span class="lbl">Sueldo mensual neto</span>
       <span class="amt bebas" id="h-pay"></span>
@@ -67,7 +83,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
   </div>
   <div class="perks">
     <div class="perk ref hide" id="h-ref"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8v6M14 11h6"/></svg><span>¿Te recomendó alguien que ya trabaja en Grupo IESS?<small>Si te contratan y te quedas 15 días, quien te recomendó gana un bono de $200.</small></span></div>
-    <div class="perk ref cem hide" id="h-cem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Trabajas 4 días y descansas 3 cada semana<small>Más días libres para tu familia, con sueldo de $10,600 al mes neto.</small></span></div>
+    <div class="perk ref cem hide" id="h-cem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>3 días completos cada semana para tu familia<small>Trabajas 4 turnos de 12 horas (46 horas a la semana) y descansas 3 días. Sueldo de $10,600 al mes neto.</small></span></div>
     <h2>Lo que te ofrecemos</h2>
     <div class="perk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Prestaciones de ley y seguro social desde el primer día</div>
     <div class="perk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Contratación inmediata</div>
@@ -216,7 +232,7 @@ const stamp=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x
 async function run(){
  log.innerHTML='';dock.innerHTML='';
  await bot('¡Hola! Soy el asistente de reclutamiento de Grupo IESS.');
- await bot(CEM?'Te cuento rápido: buscamos guardias de seguridad para el Circuito Exterior Mexiquense (CEM). Ganas $10,600 al mes neto y trabajas 4 días y descansas 3 cada semana.':'Te hago unas preguntas rápidas, te digo qué vacante te queda y te damos cita en nuestra oficina.');
+ await bot(CEM?'Te cuento rápido: buscamos guardias de seguridad para el Circuito Exterior Mexiquense (CEM). Trabajas 4 días en turnos de 12 horas (46 horas a la semana) y descansas 3 días completos para estar con tu familia. Ganas $10,600 al mes neto.':'Te hago unas preguntas rápidas, te digo qué vacante te queda y te damos cita en nuestra oficina.');
  if(CEM)await bot('Te hago unas preguntas rápidas y te damos cita en nuestra oficina.');
  await bot('¿Cómo te llamas?');
  S.name=await ask('Tu nombre','text',v=>v.length<2?'Escribe tu nombre, por favor.':'');
@@ -302,7 +318,7 @@ function done(){
  const x=S.when,end=new Date(x);end.setHours(x.getHours()+2);
  $('#d-hi').textContent=`${S.name.split(' ')[0]}, te esperamos. Guarda esta pantalla.`;
  $('#d-when').textContent=label(x);
- $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto`+(CEM||S.vac.zona===VAC_CEM.zona?' · 4 días de trabajo y 3 de descanso':'');
+ $('#d-vac').textContent=`Vacante: ${S.vac.puesto} · ${S.vac.zona} · ${money(S.vac.sueldo)} al mes neto`+(CEM||S.vac.zona===VAC_CEM.zona?' · Turnos de 12 horas: 4 días de trabajo y 3 de descanso':'');
  $('#d-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Entrevista Grupo IESS')+'&dates='+stamp(x)+'/'+stamp(end)+'&ctz=America/Mexico_City&details='+encodeURIComponent(`Al llegar, en recepción di: ${frase()}. Trae tus documentos (aceptamos copias).`)+'&location='+encodeURIComponent('Cerrada de Naylon 4, San Francisco Cuautlalpan, 53569 Naucalpan de Juárez, Méx.');
  $('#d-docs').innerHTML=DOCS_FULL.map(d=>`<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M5 12l5 5 9-10"/></svg><span>${esc(d)}</span></li>`).join('');
  $('#d-title').textContent=S.reag?'Tu nueva cita quedó agendada':'Tu entrevista quedó agendada';
@@ -310,7 +326,7 @@ function done(){
  show('done');}
 function show(v){['home','chat','done'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==v));window.scrollTo(0,0);}
 const pays=VACANTES.map(v=>v.sueldo);$('#h-pay').textContent=`Desde ${money(Math.min(...pays))} al mes`;$('#h-sub').textContent=`${VACANTES.reduce((a,v)=>a+v.plazas,0)} plazas abiertas en CDMX y Estado de México`;
-if(CEM){document.title='Guardias para el CEM · Grupo IESS';$('#h-kick').textContent='CIRCUITO EXTERIOR MEXIQUENSE · CEM';$('#h-title').textContent='Guardia de seguridad en el CEM';$('#h-pay').textContent='$10,600 al mes';$('#h-sub').textContent='Trabajas 4 días y descansas 3 cada semana';$('#h-cem').classList.remove('hide');}
+if(CEM){document.title='Guardias para el CEM · Grupo IESS';$('#h-kick').textContent='GUARDIA DE SEGURIDAD · CIRCUITO EXTERIOR MEXIQUENSE (CEM)';$('#h-title').innerHTML='Trabaja 4 días y <em>descansa 3</em>';$('.hero').classList.add('is-cem');$('#h-week').classList.remove('hide');$('#h-pay').textContent='$10,600 al mes';$('#h-sub').textContent='Guardia de seguridad en el Circuito Exterior Mexiquense';$('#h-cem').classList.remove('hide');}
 if(REF){document.title='Te recomendaron · Grupo IESS';$('#h-kick').textContent='UN COMPAÑERO TE RECOMENDÓ';$('#h-ref').classList.remove('hide');}
 $('#go').onclick=()=>{S.ref='';show('chat');run();};
 $('#back').onclick=()=>show('home');
