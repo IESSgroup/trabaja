@@ -67,7 +67,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
   </div>
   <div class="perks">
     <div class="perk ref hide" id="h-ref"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8v6M14 11h6"/></svg><span>¿Te recomendó alguien que ya trabaja en Grupo IESS?<small>Si te contratan y te quedas 15 días, quien te recomendó gana un bono de $200.</small></span></div>
-    <div class="perk ref cem hide" id="h-cem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Trabajas 4 días y descansas 3 cada semana<small>Más días libres para tu familia, con sueldo de $10,588 al mes neto.</small></span></div>
+    <div class="perk ref cem hide" id="h-cem"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue);margin-top:2px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Trabajas 4 días y descansas 3 cada semana<small>Más días libres para tu familia, con sueldo de $10,600 al mes neto.</small></span></div>
     <h2>Lo que te ofrecemos</h2>
     <div class="perk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Prestaciones de ley y seguro social desde el primer día</div>
     <div class="perk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Contratación inmediata</div>
@@ -168,7 +168,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const S={};
 const CEM=/\/cem\/?$/.test(location.pathname)||new URLSearchParams(location.search).has('cem');
 const REF=!CEM&&(/\/recomienda\/?$/.test(location.pathname)||new URLSearchParams(location.search).has('ref'));
-const VAC_CEM={puesto:'Guardia de Seguridad',sueldo:10588,zona:'Circuito Exterior Mexiquense (CEM)',region:'',tipo:'Casetas',plazas:0,licencia:false};
+const VAC_CEM={puesto:'Guardia de Seguridad',sueldo:10600,zona:'Circuito Exterior Mexiquense (CEM)',region:'',tipo:'Casetas',plazas:0,licencia:false};
 const LS='iessCita';
 function recordar(){try{localStorage.setItem(LS,JSON.stringify({name:S.name,age:S.age,tel:S.tel,region:S.region,type:S.type,vac:S.vac,ref:S.ref||'',when:S.when.toISOString()}));}catch(e){}}
 function recuperar(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(!o||!o.when||!o.tel||!o.vac)return null;const w=new Date(o.when);const fin=new Date(w);fin.setHours(23,59,59,999);if(isNaN(w)||fin<new Date())return null;return Object.assign(o,{when:w});}catch(e){return null;}}
@@ -216,7 +216,7 @@ const stamp=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x
 async function run(){
  log.innerHTML='';dock.innerHTML='';
  await bot('¡Hola! Soy el asistente de reclutamiento de Grupo IESS.');
- await bot(CEM?'Te cuento rápido: buscamos guardias de seguridad para el Circuito Exterior Mexiquense (CEM). Ganas $10,588 al mes neto y trabajas 4 días y descansas 3 cada semana.':'Te hago unas preguntas rápidas, te digo qué vacante te queda y te damos cita en nuestra oficina.');
+ await bot(CEM?'Te cuento rápido: buscamos guardias de seguridad para el Circuito Exterior Mexiquense (CEM). Ganas $10,600 al mes neto y trabajas 4 días y descansas 3 cada semana.':'Te hago unas preguntas rápidas, te digo qué vacante te queda y te damos cita en nuestra oficina.');
  if(CEM)await bot('Te hago unas preguntas rápidas y te damos cita en nuestra oficina.');
  await bot('¿Cómo te llamas?');
  S.name=await ask('Tu nombre','text',v=>v.length<2?'Escribe tu nombre, por favor.':'');
@@ -310,7 +310,7 @@ function done(){
  show('done');}
 function show(v){['home','chat','done'].forEach(k=>$('#v-'+k).classList.toggle('hide',k!==v));window.scrollTo(0,0);}
 const pays=VACANTES.map(v=>v.sueldo);$('#h-pay').textContent=`Desde ${money(Math.min(...pays))} al mes`;$('#h-sub').textContent=`${VACANTES.reduce((a,v)=>a+v.plazas,0)} plazas abiertas en CDMX y Estado de México`;
-if(CEM){document.title='Guardias para el CEM · Grupo IESS';$('#h-kick').textContent='CIRCUITO EXTERIOR MEXIQUENSE · CEM';$('#h-title').textContent='Guardia de seguridad en el CEM';$('#h-pay').textContent='$10,588 al mes';$('#h-sub').textContent='Trabajas 4 días y descansas 3 cada semana';$('#h-cem').classList.remove('hide');}
+if(CEM){document.title='Guardias para el CEM · Grupo IESS';$('#h-kick').textContent='CIRCUITO EXTERIOR MEXIQUENSE · CEM';$('#h-title').textContent='Guardia de seguridad en el CEM';$('#h-pay').textContent='$10,600 al mes';$('#h-sub').textContent='Trabajas 4 días y descansas 3 cada semana';$('#h-cem').classList.remove('hide');}
 if(REF){document.title='Te recomendaron · Grupo IESS';$('#h-kick').textContent='UN COMPAÑERO TE RECOMENDÓ';$('#h-ref').classList.remove('hide');}
 $('#go').onclick=()=>{S.ref='';show('chat');run();};
 $('#back').onclick=()=>show('home');
