@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2545">
+<title>Atención al Empleado · Grupo IESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--blue:#13559C;--sky:#E8F1FB;--gold:#F2B705;--ok:#1E8E5A;--bad:#C0392B;--ink:#14213D;--mut:#5B6B80;--bg:#F4F7FB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:#fff;box-shadow:0 0 40px rgba(11,37,69,.12)}
+header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;padding-top:max(12px,env(safe-area-inset-top))}
+header .logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1}
+header .logo small{display:block;font-family:Inter;font-size:10px;letter-spacing:.14em;color:#A9C4E8;font-weight:600}
+header .sp{flex:1}
+header button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:20px;padding:8px 12px;font:700 12px Inter;cursor:pointer}
+#cover{flex:1;overflow:auto;padding:0 0 24px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--blue));color:#fff;padding:34px 24px 40px;text-align:center}
+.hero .ico{font-size:54px}
+.hero h1{font-family:'Bebas Neue';font-size:44px;letter-spacing:1px;margin:6px 0 4px;line-height:1}
+.hero p{margin:10px auto 0;max-width:340px;font-size:16px;line-height:1.5;color:#DCE9F9}
+.card{margin:-22px 16px 0;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(11,37,69,.15);padding:16px}
+.card h3{margin:0 0 4px;font-size:12px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.card .who{font-size:20px;font-weight:800}
+.card .rol{color:var(--mut);font-size:14px;margin-bottom:12px}
+.row{display:flex;gap:8px}
+.row a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;font-size:15px}
+.call{background:var(--sky);color:var(--blue)}.wa{background:#25D366;color:#fff}
+.cta{display:block;margin:22px 16px 0;width:calc(100% - 32px);background:var(--gold);color:var(--navy);border:0;border-radius:16px;padding:18px;font:800 19px Inter;cursor:pointer;box-shadow:0 6px 0 #C79A00}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #C79A00}
+.fine{text-align:center;color:var(--mut);font-size:12px;margin:16px 24px 0}
+#chat{flex:1;overflow:auto;padding:16px;display:none;scroll-behavior:smooth}
+.b{max-width:86%;padding:12px 14px;border-radius:16px;margin:0 0 10px;font-size:16px;line-height:1.45;animation:in .25s ease}
+.bot{background:var(--sky);border-bottom-left-radius:4px}
+.me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px;margin:4px 0 14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #D5E2F3;border-radius:14px;padding:14px;font:700 16px Inter;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--sky);border-color:var(--blue)}
+.opt .e{font-size:26px;width:34px;text-align:center}
+.opt small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.opts.chips{grid-template-columns:repeat(3,1fr)}
+.opts.chips .opt{justify-content:center;padding:14px 6px;font-size:18px}
+.warn{background:#FFF6D6;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:13px;margin:0 0 10px}
+#bar{display:none;border-top:1px solid #E1E8F2;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#fff}
+#bar .in{display:flex;gap:8px;align-items:flex-end}
+#bar textarea,#bar input{flex:1;border:2px solid #D5E2F3;border-radius:14px;padding:12px;font:16px Inter;resize:none;max-height:140px;outline:none}
+#bar textarea:focus,#bar input:focus{border-color:var(--blue)}
+#bar button.send{background:var(--blue);color:#fff;border:0;border-radius:14px;width:52px;height:48px;font-size:22px;cursor:pointer}
+#bar button.send:disabled{opacity:.4}
+#bar .hint{font-size:12px;color:var(--mut);margin:0 4px 6px}
+.fol{font-family:'Bebas Neue';font-size:40px;letter-spacing:2px;color:var(--navy);text-align:center;background:#fff;border:2px dashed var(--blue);border-radius:14px;padding:6px;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">GRUPO IESS<small>ATENCIÓN AL EMPLEADO</small></div>
+    <div class="sp"></div>
+    <button id="btnQ" style="display:none">💬 Queja / Felicitación</button>
+    <button id="btnHome" style="display:none">⟲ Inicio</button>
+  </header>
+
+  <section id="cover">
+    <div class="hero">
+      <div class="ico">🤝</div>
+      <h1>¡Bienvenido!</h1>
+      <p><b>Atención al Empleado.</b> Tu opinión nos importa mucho. Cualquier duda, pregunta, preocupación, queja o felicitación, estamos aquí para atenderte.</p>
+    </div>
+    <div class="card">
+      <h3>Tu contacto directo</h3>
+      <div class="who" id="cNombre"></div>
+      <div class="rol" id="cRol"></div>
+      <div class="row" id="cBtns"></div>
+    </div>
+    <button class="cta" id="start">Empezar ➜</button>
+    <p class="fine">Puedes escribirnos con tu nombre o de forma anónima. Lo que nos cuentes lo revisa el equipo de Recursos Humanos.</p>
+  </section>
+
+  <section id="chat"></section>
+
+  <div id="bar">
+    <div class="hint" id="hint"></div>
+    <div class="in"><textarea id="txt" rows="1"></textarea><button class="send" id="send">➤</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (lo único que hay que cambiar) ===== */
+const CONFIG = {
+  CONTACTO: { nombre: "Uriel Palacios", rol: "Atención al Empleado · Recursos Humanos", tel: "5554339770" },
+  HOJA: "https://script.google.com/macros/s/AKfycbw54NQFw2lQ_H10_dwv4Aa8IOxF9F1ymLakT_RzecUiPFjxqeRUMgcn25WbefQopFEGjw/exec"
+};
+
+/* ===== ÁRBOL DE TEMAS (según tabla de Uriel) ===== */
+const TALLAS_ROPA = ["CH","M","G","XG","XXG"];
+const TALLAS_BOTA = ["24","25","26","27","28","29","30"];
+const NOMINA_PROMPT = "Menciona específicamente qué pasó (quincena, fecha, servicio). ⚠️ No escribas números de cuenta ni de tarjeta.";
+const TEMAS = [
+  {id:"uniforme", e:"👕", t:"Uniforme", sub:[
+     {id:"reposicion", e:"🎖️", t:"Reposición por aniversario", talla:"ropa", ask:"Cuéntanos en pocas palabras qué pasó: ¿qué prenda necesitas y cuánto tiempo llevas con ella?"},
+     {id:"compra_unif", e:"🛒", t:"Compra de uniformes", talla:"ropa", ask:"Cuéntanos en pocas palabras qué uniforme necesitas y cuántas piezas."},
+     {id:"otro_unif", e:"💬", t:"Otro tema de uniforme", ask:"Cuéntanos qué pasó con tu uniforme."}
+  ]},
+  {id:"botas", e:"🥾", t:"Compra de botas", sub:[
+     {id:"botas", e:"🥾", t:"Quiero comprar botas", talla:"bota", ask:"Cuéntanos en pocas palabras qué botas necesitas y qué pasó con las que traes."},
+     {id:"otro_botas", e:"💬", t:"Otro tema de botas", ask:"Cuéntanos qué pasó."}
+  ]},
+  {id:"nomina", e:"💵", t:"Nómina", sub:[
+     {id:"aclaracion", e:"🔍", t:"Aclaración de nómina", ask:NOMINA_PROMPT},
+     {id:"cuenta", e:"🏦", t:"Cambio de cuenta", ask:"Indica tu banco y el motivo del cambio. ⚠️ No escribas números de cuenta ni tarjeta: Atención al Empleado te los pedirá por un medio seguro."},
+     {id:"dobletes", e:"⏱️", t:"Dobletes", ask:"Menciona específicamente qué pasó con tus dobletes (fechas, servicio y cuántos)."},
+     {id:"contencion", e:"🛡️", t:"Horas de contención", ask:"Menciona específicamente qué pasó con tus horas de contención (fechas y servicio)."},
+     {id:"recibos", e:"🧾", t:"Recibos de nómina", ask:"Menciona específicamente qué pasó con tu recibo (quincena y qué necesitas)."},
+     {id:"otro_nom", e:"💬", t:"Otro tema de nómina", ask:NOMINA_PROMPT}
+  ]},
+  {id:"vacaciones", e:"🌴", t:"Vacaciones", sub:[
+     {id:"solicitud_vac", e:"📅", t:"Solicitud de vacaciones", ask:"¿Para qué fechas quieres tus vacaciones o qué duda tienes?"},
+     {id:"otro_vac", e:"💬", t:"Otro tema de vacaciones", ask:"Cuéntanos qué necesitas."}
+  ]},
+  {id:"recomendados", e:"🤝", t:"Recomendados", sub:[
+     {id:"bono", e:"💰", t:"Bono por recomendado", ask:"¿A quién recomendaste y cuándo entró? Cuéntanos qué pasó con tu bono."},
+     {id:"otro_rec", e:"💬", t:"Otro tema de recomendados", ask:"Cuéntanos qué necesitas."}
+  ]},
+  {id:"quejafel", e:"💛", t:"Queja particular o felicitación", special:true},
+  {id:"otro", e:"💬", t:"Otro tema", special:true}
+];
+
+/* ===== ESTADO ===== */
+const $ = s => document.querySelector(s);
+const chat = $("#chat"), bar = $("#bar"), txt = $("#txt"), send = $("#send"), hint = $("#hint");
+let S = {};
+const reset = () => S = {modo:"", nombre:"", servicio:"", telefono:"", tema:"", subtema:"", detalle:"", tipo:"", mensaje:""};
+reset();
+let onText = null;
+
+/* Portada */
+$("#cNombre").textContent = CONFIG.CONTACTO.nombre;
+$("#cRol").textContent = CONFIG.CONTACTO.rol;
+(function(){
+  const t = (CONFIG.CONTACTO.tel||"").replace(/\D/g,"");
+  const box = $("#cBtns");
+  if(t){
+    box.innerHTML = `<a class="call" href="tel:+52${t}">📞 Llamar</a><a class="wa" href="https://wa.me/52${t}" target="_blank" rel="noopener">WhatsApp</a>`;
+  } else {
+    box.innerHTML = `<span style="color:#5B6B80;font-size:14px">Escríbenos aquí abajo y te atendemos.</span>`;
+  }
+})();
+
+/* Helpers de chat */
+function bot(html){ const d=document.createElement("div"); d.className="b bot"; d.innerHTML=html; chat.appendChild(d); down(); }
+function me(t){ const d=document.createElement("div"); d.className="b me"; d.textContent=t; chat.appendChild(d); down(); }
+function down(){ setTimeout(()=>chat.scrollTop=chat.scrollHeight,30); }
+function opts(list, cb, chips){
+  const w=document.createElement("div"); w.className="opts"+(chips?" chips":"");
+  list.forEach(o=>{
+    const b=document.createElement("button"); b.className="opt";
+    b.innerHTML=(o.e?`<span class="e">${o.e}</span>`:"")+`<span>${o.t}${o.d?`<small>${o.d}</small>`:""}</span>`;
+    b.onclick=()=>{ w.remove(); me(o.t.replace(/<[^>]+>/g,"")); setTimeout(()=>cb(o),250); };
+    w.appendChild(b);
+  });
+  chat.appendChild(w); down();
+}
+function ask(prompt, hintTxt, cb, opt){
+  hide(); bot(prompt);
+  bar.style.display="block"; hint.textContent=hintTxt||""; txt.value=""; txt.placeholder=(opt&&opt.ph)||"Escribe aquí…";
+  txt.setAttribute("inputmode",(opt&&opt.mode)||"text");
+  onText=cb; sync(); setTimeout(()=>txt.focus(),300);
+}
+function hide(){ bar.style.display="none"; onText=null; }
+function sync(){ send.disabled = !txt.value.trim(); txt.style.height="auto"; txt.style.height=Math.min(txt.scrollHeight,140)+"px"; }
+txt.addEventListener("input",sync);
+function submitText(){ const v=txt.value.trim(); if(!v||!onText) return; const cb=onText; onText=null; me(v); hide(); setTimeout(()=>cb(v),250); }
+send.onclick=submitText;
+txt.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&txt.rows===1&&txt.dataset.single==="1"){e.preventDefault();submitText();} });
+
+/* ===== FLUJO ===== */
+$("#start").onclick=()=>{ $("#cover").style.display="none"; chat.style.display="block"; $("#btnQ").style.display="inline-block"; $("#btnHome").style.display="inline-block"; begin(); };
+$("#btnHome").onclick=()=>{ if(confirm("¿Volver al inicio? Se borrará lo que llevas escrito.")) begin(); };
+$("#btnQ").onclick=()=>{ if(!S.modo){ alert("Primero elige cómo quieres que te atendamos 😊"); return;} hide(); chat.querySelectorAll(".opts").forEach(o=>o.remove()); me("💛 Queja o felicitación"); const t=TEMAS.find(x=>x.id==="quejafel"); setTimeout(()=>pickTema(t),200); };
+
+function begin(){
+  chat.innerHTML=""; reset(); hide();
+  bot("¡Hola! 👋 Qué gusto saludarte. Aquí puedes contarnos lo que necesites y nosotros te atendemos.");
+  setTimeout(()=>{
+    bot("<b>Primero, ¿cómo quieres que te atendamos?</b>");
+    opts([
+      {e:"🙂", t:"Con mi nombre", d:"Así podemos buscarte y darte respuesta", v:"Con nombre"},
+      {e:"🕶️", t:"De forma anónima", d:"No te pediremos tus datos", v:"Anónimo"}
+    ], o=>{ S.modo=o.v; o.v==="Anónimo" ? temas() : pedirNombre(); });
+  },500);
+}
+function pedirNombre(){
+  ask("Perfecto. ¿Cuál es tu <b>nombre completo</b>?","Nombre y apellidos",v=>{
+    S.nombre=v;
+    ask("Gracias, "+esc(v.split(" ")[0])+". ¿En qué <b>servicio</b> (cliente o lugar) trabajas?","Ejemplo: nombre de la empresa o dirección donde estás",s=>{
+      S.servicio=s;
+      ask("¿Quieres dejarnos un <b>teléfono</b> para llamarte o escribirte? (opcional)","Si no quieres, escribe: no",t=>{
+        S.telefono=/^\s*(no|n|ninguno|nada)\s*$/i.test(t)?"":t; temas();
+      },{ph:"Teléfono a 10 dígitos",mode:"tel"});
+    });
+  });
+}
+function temas(){
+  bot("<b>¿Sobre qué tema quieres hablar?</b> Toca una opción 👇");
+  opts(TEMAS.map(t=>({e:t.e,t:t.t,id:t.id})), o=>pickTema(TEMAS.find(x=>x.id===o.id)));
+}
+function pickTema(t){
+  S.tema=t.t;
+  if(t.id==="quejafel") return quejafel();
+  if(t.id==="otro"){ S.subtema="Otro"; return cierre("Cuéntanos con tus palabras qué necesitas, qué te preocupa o qué quieres decirnos. Aquí te escuchamos. 💬"); }
+  bot("<b>"+t.t+"</b> — ¿Qué necesitas exactamente?");
+  opts(t.sub.map(s=>({e:s.e,t:s.t,id:s.id})), o=>pickSub(t.sub.find(x=>x.id===o.id)));
+}
+function pickSub(s){
+  S.subtema=s.t;
+  if(s.talla==="ropa"){ bot("¿Cuál es tu <b>talla de camisola</b>?"); opts(TALLAS_ROPA.map(x=>({t:x})),o=>{ S.detalle="Camisola "+o.t; ask("¿Y tu <b>talla de pantalón</b>? (número, ej. 32)","Solo el número",p=>{ S.detalle+=" · Pantalón "+p; cierre(s.ask); },{ph:"Ej. 32",mode:"numeric"}); },true); }
+  else if(s.talla==="bota"){ bot("¿Qué <b>número de bota</b> calzas?"); opts(TALLAS_BOTA.map(x=>({t:x})),o=>{ S.detalle="Bota "+o.t; cierre(s.ask); },true); }
+  else cierre(s.ask);
+}
+function quejafel(){
+  bot("Cuéntanos qué quieres hacer 👇");
+  opts([
+    {e:"💛",t:"Quiero felicitar a alguien",v:"Felicitación"},
+    {e:"😟",t:"Tengo una queja",v:"Queja"},
+    {e:"🙋",t:"Tengo una duda o pregunta",v:"Duda"},
+    {e:"😰",t:"Tengo una preocupación",v:"Preocupación"}
+  ],o=>{ S.subtema=o.v; S.tipo=o.v;
+    cierre(o.v==="Felicitación"?"¡Qué bueno! ¿A quién quieres felicitar y por qué? Escribe su nombre, su puesto o servicio si lo sabes. 💛":"Cuéntanos qué pasó. Si se trata de una persona en particular, escribe su nombre y puesto, y en qué servicio fue.");
+  });
+}
+function cierre(pregunta){
+  ask(pregunta,"Escribe con tus palabras. No hay respuestas malas.",m=>{
+    S.mensaje=m;
+    if(!S.tipo) S.tipo = /gracias|felicit/i.test(m)?"Felicitación":"Solicitud / duda";
+    resumen();
+  },{ph:"Escribe aquí tu mensaje…"});
+}
+function resumen(){
+  const l=[];
+  l.push(`<b>Tema:</b> ${esc(S.tema)}`); if(S.subtema&&S.subtema!==S.tema) l.push(`<b>Asunto:</b> ${esc(S.subtema)}`);
+  if(S.detalle) l.push(`<b>Talla:</b> ${esc(S.detalle)}`);
+  l.push(`<b>Tú:</b> ${S.modo==="Anónimo"?"Anónimo 🕶️":esc(S.nombre)+" · "+esc(S.servicio)}`);
+  bot("Esto es lo que vamos a enviar:<br><br>"+l.join("<br>"));
+  opts([{e:"✅",t:"Enviar",v:1},{e:"✏️",t:"Corregir mi mensaje",v:0}],o=>{ o.v? enviar() : cierre("Escribe de nuevo tu mensaje:"); });
+}
+function folio(){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); return "AE-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase(); }
+async function enviar(){
+  S.folio=folio(); S.dispositivo=navigator.userAgent.slice(0,80);
+  bot("Enviando… ⏳");
+  let ok=false;
+  if(CONFIG.HOJA){
+    try{
+      await fetch(CONFIG.HOJA,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(S)});
+      ok=true;
+    }catch(e){ ok=false; }
+  } else { console.log("DEMO",S); ok=true; }
+  if(ok){
+    bot("<b>¡Listo, gracias por escribirnos! 🙌</b><br>Tu mensaje llegó a Atención al Empleado."+(S.modo==="Anónimo"?"":" Te contactaremos pronto.")+"<div class='fol'>"+S.folio+"</div><small>Guarda este folio por si quieres dar seguimiento.</small>");
+    opts([{e:"➕",t:"Enviar otro mensaje"}],()=>begin());
+  } else {
+    bot("⚠️ No se pudo enviar. Revisa tu internet e intenta otra vez.");
+    opts([{e:"🔁",t:"Reintentar"}],()=>enviar());
+  }
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+</script>
+</body>
+</html>
